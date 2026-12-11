@@ -56,7 +56,7 @@ python test.py --checkpoint ckpt/InfoFlowTalk.pth \
   --data-dir data/test --output-dir outputs/preview --device cuda:0 --limit 2
 ```
 
-Each `outputs/preview/<clip>_speakerN.npy` contains the target’s predicted motion at 25 FPS. Each frame has 50 expression, 3 jaw and 3 head-pose coefficients. Omit `--limit 2` to process the whole split. Use a fresh output directory for each run.
+Each `outputs/preview/<clip>_speakerN.npy` contains the target’s predicted motion at 25 FPS. Each frame has 50 expression, 3 jaw and 3 head-pose coefficients.
 
 ## Testing
 
@@ -79,7 +79,7 @@ The scores are saved to `outputs/test/metrics.json`. For unseen speakers, change
 
 ```bibtex
 @inproceedings{liu2027infoflowtalk,
-  title     = {{InfoFlowTalk}: Adaptive Information Flow for {3D} Talking Head Conversations},
+  title     = {InfoFlowTalk: Adaptive Information Flow for 3D Talking Head Conversations},
   author    = {Liu, Ke and He, Shiyuan and Chai, Ruikun and Rui, Quan and
                Qin, Yitong and Xiao, Yutong and Zhou, Yuyang},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
