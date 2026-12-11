@@ -1,5 +1,3 @@
-"""Offline checks with synthetic inputs, a tiny local Wav2Vec2 and random weights."""
-
 import argparse
 import json
 from pathlib import Path
