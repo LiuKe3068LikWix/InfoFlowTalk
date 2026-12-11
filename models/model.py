@@ -1,11 +1,3 @@
-"""Inference-only model extracted from the original InfoFlowTalk architecture.
-
-The inference layers retain their original checkpoint paths and initialization order.
-Call model.eval() before prediction. The optional auxiliary output contains
-inference diagnostics only, not training objectives. wav2vec_name may be a
-Hugging Face model identifier or a local pretrained-model directory.
-"""
-
 import math
 from typing import Iterable, Tuple
 
