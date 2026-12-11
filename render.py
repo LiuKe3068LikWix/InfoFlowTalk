@@ -1,11 +1,4 @@
 #!/usr/bin/env python3
-"""Render a predicted [T,56] motion array as an opaque FLAME head animation.
-
-FLAME 2020 assets must be obtained separately from the official provider.
-Rendering defaults to CPU and needs FFmpeg with libx264, not OpenGL/PyTorch3D.
-Only load a trusted FLAME pickle. Identity shape and audio are optional.
-"""
-
 import argparse
 import os
 from pathlib import Path
