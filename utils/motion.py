@@ -1,5 +1,3 @@
-"""DualTalk naming and FLAME motion layout shared by inference and evaluation."""
-
 import numpy as np
 
 
