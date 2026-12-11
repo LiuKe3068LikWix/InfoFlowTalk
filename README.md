@@ -1,11 +1,12 @@
-<h1 align="center"><img src="docs/title.svg" width="940" alt="InfoFlowTalk: Adaptive Information Flow for 3D Talking Head Conversations"></h1>
+<h3 align="center">InfoFlowTalk: Adaptive Information Flow for 3D Talking Head Conversations</h3>
 <p align="center"><strong>AAAI 2027</strong></p>
 
 <p align="center">
   <a href="#environment">Environment</a> ·
   <a href="#dataset-and-checkpoint">Dataset and checkpoint</a> ·
   <a href="#inference">Inference</a> ·
-  <a href="#testing">Testing</a>
+  <a href="#testing">Testing</a> ·
+  <a href="#citation">Citation</a>
 </p>
 
 <p align="center"><a href="docs/overview.png"><img src="docs/overview.png" width="100%" alt="InfoFlowTalk model architecture"></a></p>
@@ -25,9 +26,15 @@ For CPU, install the [PyTorch 1.12.1 CPU build](https://pytorch.org/get-started/
 
 ## Dataset and checkpoint
 
-1. Download `test.zip` (in-domain) or `ood.zip` (unseen speakers) from the [DualTalk dataset](https://huggingface.co/datasets/ZiqiaoPeng/DualTalk_Dataset/tree/main). Extract the WAV and NPZ files directly into `data/test/` or `data/ood/`. Keep their original filenames.
-2. Place your trained InfoFlowTalk checkpoint in [`ckpt/`](ckpt/). The examples use `ckpt/InfoFlowTalk.pth`. If your file has a different name, use that path with `--checkpoint`.
-3. The first inference run downloads the [Wav2Vec2 speech encoder](https://huggingface.co/facebook/wav2vec2-large-960h-lv60-self). To use a local copy, add `--wav2vec-name /path/to/wav2vec2`.
+Create the input directories from the repository root.
+
+```bash
+mkdir -p ckpt data/test data/ood
+```
+
+1. **Dataset.** Download `test.zip` (in-domain) or `ood.zip` (unseen speakers) from the [DualTalk dataset](https://huggingface.co/datasets/ZiqiaoPeng/DualTalk_Dataset/tree/main). Extract the WAV and NPZ files directly into `data/test/` or `data/ood/`, keeping the original filenames.
+2. **Checkpoint.** Download the pretrained InfoFlowTalk checkpoint from [Google Drive](https://drive.google.com/drive/folders/1hRs8PMarPmCRfDjxSRwzOw8rgpgCdHm6?usp=sharing) and save it as `ckpt/InfoFlowTalk.pth`.
+3. **Speech encoder.** The first inference run downloads [Wav2Vec2](https://huggingface.co/facebook/wav2vec2-large-960h-lv60-self) automatically.
 
 ```text
 ckpt/
@@ -67,3 +74,19 @@ python test.py --checkpoint ckpt/InfoFlowTalk.pth \
 ```
 
 The scores are saved to `outputs/test/metrics.json`. For unseen speakers, change `data/test` to `data/ood` and `outputs/test` to `outputs/ood`.
+
+## Citation
+
+```bibtex
+@inproceedings{liu2027infoflowtalk,
+  title     = {{InfoFlowTalk}: Adaptive Information Flow for {3D} Talking Head Conversations},
+  author    = {Liu, Ke and He, Shiyuan and Chai, Ruikun and Rui, Quan and
+               Qin, Yitong and Xiao, Yutong and Zhou, Yuyang},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}
+```
+
+## Acknowledgments
+
+We thank [DualTalk](https://github.com/ZiqiaoPeng/DualTalk) for the dataset and [evaluation protocol](https://github.com/ZiqiaoPeng/DualTalk/blob/main/metric/metric.py), [FaceFormer](https://github.com/EvelynFan/FaceFormer) for audio alignment, [Hugging Face Transformers](https://github.com/huggingface/transformers) for Wav2Vec2 and [FLAME](https://flame.is.tue.mpg.de/) for the facial model.
